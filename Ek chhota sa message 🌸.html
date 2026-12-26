@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ek chhota sa message 🌸</title>
+<meta name="claude:search" content="An animated greeting page with falling flowers that says thank you for everything or sorry. The visitor taps an envelope to open the message and watch flowers shower down. Also a sorry card or thank you card, in Hinglish.">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#3b1438;--glow:#7a2a5c;--paper:#fff3e6;--ink:#4a1a3c;--text:#ffeede;--rose:#ff6f91;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 50% 40%,var(--glow),var(--bg) 70%) var(--bg);color:var(--text);font-family:Kalam,"Comic Sans MS",cursive;text-align:center;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+main{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:0 20px;box-sizing:border-box}
+#env{border:0;background:none;font-size:110px;cursor:pointer;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-4deg)}}
+#card{display:none;background:var(--paper);color:var(--ink);border-radius:6px 40px;padding:28px 22px;max-width:360px;box-shadow:0 18px 50px #0007;animation:pop .9s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.2) rotate(-12deg);opacity:0}}
+h1{margin:0 0 10px;font-size:2.3rem;line-height:1.2}
+p{margin:8px 0;font-size:1.15rem;line-height:1.5}
+.open #env,.open #hint{display:none}
+.open #card{display:block}
+nav{position:fixed;left:0;right:0;bottom:0;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));z-index:3}
+a{color:var(--text);margin:0 10px}
+button.more{font:700 1rem Kalam,cursive;background:var(--rose);color:#2b0a22;border:0;border-radius:30px;padding:10px 22px;margin-top:10px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#env,#card{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<main>
+<button id="env" aria-label="Message kholo">💌</button>
+<p id="hint">Aapke liye kuch hai… tap karke kholo</p>
+<section id="card" aria-live="polite">
+<h1 id="title"></h1>
+<p id="msg"></p>
+<button class="more" id="more">Aur phool barsao 🌸</button>
+</section>
+</main>
+<nav><a href="#thankyou">Thank you</a><a href="#sorry">Sorry</a></nav>
+<script>
+const text={
+ thankyou:["Thank you for everything 🤍","Har chhoti-badi baat ke liye, saath dene ke liye aur hamesha mere liye khade rehne ke liye, dil se shukriya."],
+ sorry:["I’m really sorry 🥺","Agar meri kisi baat se aapka dil dukha ho, toh mujhe maaf kar do. Aap mere liye bahut khaas ho."]
+};
+function show(){
+ const t=text[location.hash==="#sorry"?"sorry":"thankyou"];
+ document.getElementById("title").textContent=t[0];
+ document.getElementById("msg").textContent=t[1];
+}
+addEventListener("hashchange",show);show();
+const c=document.getElementById("c"),x=c.getContext("2d"),F=["🌸","🌺","🌹","🌼","🌷","💮"];
+let W,H,p=[];
+function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+addEventListener("resize",size);size();
+function add(n,above){for(let i=0;i<n&&p.length<220;i++)p.push({x:Math.random()*W,y:above?-Math.random()*H:-30,s:16+Math.random()*22,v:.8+Math.random()*1.8,a:Math.random()*6,r:(Math.random()-.5)*.04,f:F[Math.random()*F.length|0]})}
+function draw(){
+ x.clearRect(0,0,W,H);
+ for(const f of p){
+  f.y+=f.v;f.a+=f.r;f.x+=Math.sin(f.y/40+f.s)*.8;
+  if(f.y>H+30){f.y=-30;f.x=Math.random()*W}
+  x.save();x.translate(f.x,f.y);x.rotate(f.a);x.font=f.s+"px serif";x.textAlign="center";x.fillText(f.f,0,0);x.restore();
+ }
+ requestAnimationFrame(draw);
+}
+add(18,true);draw();
+document.getElementById("env").onclick=()=>{document.body.classList.add("open");add(90,true)};
+document.getElementById("more").onclick=()=>add(50,true);
+</script>
+</body>
+</html>
