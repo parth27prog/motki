@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Didi ke liye ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;background:linear-gradient(#0d1b3d,#2c2a63 60%,#8a4f7d);color:#fff4dc;font-family:Kalam,cursive;text-align:center;padding:24px 16px;box-sizing:border-box}
+h1{margin:8px 0;font-size:2rem}
+#sky{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;max-width:330px;margin:30px auto}
+#sky button{width:70px;height:88px;border:0;border-radius:45% 45% 25% 25%;background:radial-gradient(circle at 50% 75%,#fff3b0,#ff9f45 60%,#d9534f);box-shadow:0 0 25px #ffae5599;font-size:1.5rem;cursor:pointer;animation:float 2.4s ease-in-out infinite}
+#sky button:nth-child(even){animation-delay:-1.2s}
+#sky button:disabled{opacity:.3;box-shadow:none;animation:none}
+@keyframes float{50%{transform:translateY(-14px)}}
+#msg{font-size:1.3rem;line-height:1.6;max-width:340px;margin:0 auto;min-height:6em}
+.star{position:fixed;top:-30px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<h1>Meri dost, jo behen jaisi hai</h1>
+<p>Ek-ek karke saare diye tap karo</p>
+<div id="sky"></div>
+<audio id="song" src="song.mp3" loop preload="auto"></audio>
+<p id="msg" aria-live="polite"></p>
+<script>
+const lines=["Tum meri pakki dost ho, bas thodi si badi behen jaisi 🤍","Saath mein hasna, bakwaas karna, sab tumhare saath mast lagta hai 😄","Kabhi-kabhi behen ban ke daant bhi deti ho, aur chalta hai.","Kuch bhi ho, tumse bina soche baat kar sakta hoon.","Aisi hi rehna. Thank you, yaar ✨"];
+const sky=document.getElementById("sky"),msg=document.getElementById("msg");
+let n=0;
+for(let i=0;i<lines.length;i++){
+ const b=document.createElement("button");
+ b.textContent="✨";b.setAttribute("aria-label","Diya "+(i+1));
+ b.onclick=()=>{const a=document.getElementById("song");if(a.paused)a.play().catch(()=>{});b.disabled=true;msg.textContent=lines[n++];if(n===lines.length)shower()};
+ sky.append(b);
+}
+function shower(){
+ for(let i=0;i<70;i++){
+  const s=document.createElement("span");
+  s.className="star";s.textContent=["⭐","✨","🌟","💛"][i%4];
+  s.style.left=Math.random()*95+"vw";s.style.fontSize=14+Math.random()*20+"px";
+  s.style.animationDuration=3+Math.random()*3+"s";s.style.animationDelay=Math.random()*2+"s";
+  s.onanimationend=()=>s.remove();
+  document.body.append(s);
+ }
+}
+</script>
+</body>
+</html>
